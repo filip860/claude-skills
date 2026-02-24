@@ -1,0 +1,405 @@
+<!--
+  HERO SECTION TEMPLATE
+  ─────────────────────────────────────────────────────────────────────────────
+
+  Usage: Opening section with maximum visual impact
+  Features: Video background support, asymmetric layout, floating elements
+
+  Copy the section element and adapt content. CSS variables come from base styles.
+-->
+
+<!-- VARIANT 1: Split Layout (Text Left, Visual Right) -->
+<section class="hero hero--split" data-section="1">
+    <div class="hero__content">
+        <span class="hero__tag">Creative Brief</span>
+        <h1 class="hero__title">Your Headline<br>Goes Here</h1>
+        <p class="hero__subtitle">
+            A compelling description that sets up the story.
+            Keep it to 2-3 sentences maximum.
+        </p>
+        <a href="#next" class="hero__cta">
+            Get Started
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </a>
+    </div>
+
+    <div class="hero__visual">
+        <!-- Option A: Image -->
+        <img src="assets/images/hero-image.jpg" alt="" class="hero__image">
+
+        <!-- Option B: Floating cards composition (uncomment to use)
+        <div class="hero__card hero__card--main">
+            <div class="hero__card-image" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2));"></div>
+            <div class="hero__card-content">
+                <span class="hero__card-title">Campaign Title</span>
+                <span class="hero__card-meta">Q1 2026</span>
+            </div>
+        </div>
+        <div class="hero__card hero__card--float hero__card--top">
+            <div class="hero__stat">47%</div>
+            <div class="hero__stat-label">Engagement</div>
+        </div>
+        <div class="hero__card hero__card--float hero__card--bottom">
+            <div class="hero__stat">2.3M</div>
+            <div class="hero__stat-label">Impressions</div>
+        </div>
+        -->
+    </div>
+</section>
+
+<!-- VARIANT 2: Full-Bleed Video Background -->
+<section class="hero hero--video" data-section="1">
+    <video class="hero__bg-video" autoplay muted loop playsinline>
+        <source src="assets/video/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content hero__content--center">
+        <span class="hero__tag">Campaign Name</span>
+        <h1 class="hero__title hero__title--xl">Bold Statement</h1>
+        <p class="hero__subtitle">Supporting context for the headline</p>
+    </div>
+
+    <div class="hero__scroll-indicator">
+        <span>Scroll</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+    </div>
+</section>
+
+<!-- VARIANT 3: Asymmetric Grid -->
+<section class="hero hero--asymmetric" data-section="1">
+    <div class="hero__grid">
+        <div class="hero__content">
+            <h1 class="hero__title">Campaign<br>Title Here</h1>
+        </div>
+        <div class="hero__image-block hero__image-block--1">
+            <img src="assets/images/grid-1.jpg" alt="">
+        </div>
+        <div class="hero__image-block hero__image-block--2">
+            <img src="assets/images/grid-2.jpg" alt="">
+        </div>
+        <div class="hero__meta">
+            <span class="hero__date">Q1 2026</span>
+            <span class="hero__type">Creative Brief</span>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   Hero Section Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Split Layout */
+.hero--split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.hero__tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+}
+
+.hero__title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--accent-1);
+}
+
+.hero__title--xl {
+    font-size: clamp(4rem, 10vw, 8rem);
+}
+
+.hero__subtitle {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 480px;
+}
+
+.hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: var(--spotify-green);
+    color: #000;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    width: fit-content;
+    transition: transform 0.2s ease;
+}
+
+.hero__cta:hover {
+    transform: scale(1.05);
+}
+
+/* Visual Side */
+.hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero__image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+}
+
+/* Floating Cards */
+.hero__card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.hero__card--main {
+    width: 280px;
+    background: var(--bg-surface);
+}
+
+.hero__card-image {
+    height: 180px;
+}
+
+.hero__card-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.hero__card-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.hero__card-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.hero__card--float {
+    position: absolute;
+    width: 120px;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+}
+
+.hero__card--top {
+    top: -20px;
+    right: 20px;
+    background: var(--accent-3);
+    color: #000;
+}
+
+.hero__card--bottom {
+    bottom: 20px;
+    left: -30px;
+    background: var(--accent-4);
+    color: #000;
+}
+
+.hero__stat {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.hero__stat-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+}
+
+/* Video Background */
+.hero--video {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero__bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(18,18,18,0.3) 0%,
+        rgba(18,18,18,0.7) 100%
+    );
+    z-index: -1;
+}
+
+.hero__content--center {
+    text-align: center;
+    align-items: center;
+}
+
+.hero__scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Asymmetric Grid */
+.hero--asymmetric {
+    padding: clamp(2rem, 4vw, 4rem);
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.5rem;
+    height: 100%;
+    min-height: calc(100vh - 8rem);
+}
+
+.hero__grid .hero__content {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+}
+
+.hero__image-block {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.hero__image-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero__image-block--1 {
+    grid-column: 2;
+    grid-row: 1 / 4;
+}
+
+.hero__image-block--2 {
+    grid-column: 3;
+    grid-row: 2 / 4;
+}
+
+.hero__meta {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    gap: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.hero__date,
+.hero__type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .hero--split {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero__content {
+        align-items: center;
+    }
+
+    .hero__visual {
+        order: -1;
+    }
+
+    .hero__grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .hero__grid .hero__content {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .hero__image-block--1 {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .hero__image-block--2 {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .hero__meta {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+}
+</style>

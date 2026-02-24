@@ -1,0 +1,352 @@
+<!--
+  FEATURE CARDS SECTION TEMPLATE
+  ─────────────────────────────────────────────────────────────────────────────
+
+  Usage: Showcase 3-6 key features, benefits, or pillars
+  Features: Hover animations, staggered reveals, accent rotation
+
+  Copy the section element and adapt content. CSS variables come from base styles.
+-->
+
+<!-- VARIANT 1: 3-Column Grid -->
+<section class="features" data-section="2">
+    <header class="features__header">
+        <span class="features__tag">Strategy</span>
+        <h2 class="features__title">Three Pillars of Success</h2>
+        <p class="features__subtitle">The core principles driving our approach</p>
+    </header>
+
+    <div class="features__grid features__grid--3">
+        <article class="feature-card anim" style="--delay: 0">
+            <div class="feature-card__icon" style="background: var(--accent-1);">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h3 class="feature-card__title">Feature One</h3>
+            <p class="feature-card__description">
+                Brief description of this feature and why it matters.
+                Keep to 2-3 lines maximum.
+            </p>
+        </article>
+
+        <article class="feature-card anim" style="--delay: 1">
+            <div class="feature-card__icon" style="background: var(--accent-2);">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+            </div>
+            <h3 class="feature-card__title">Feature Two</h3>
+            <p class="feature-card__description">
+                Brief description of this feature and why it matters.
+                Keep to 2-3 lines maximum.
+            </p>
+        </article>
+
+        <article class="feature-card anim" style="--delay: 2">
+            <div class="feature-card__icon" style="background: var(--accent-3);">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <h3 class="feature-card__title">Feature Three</h3>
+            <p class="feature-card__description">
+                Brief description of this feature and why it matters.
+                Keep to 2-3 lines maximum.
+            </p>
+        </article>
+    </div>
+</section>
+
+<!-- VARIANT 2: 4-Column with Numbers -->
+<section class="features features--numbered" data-section="2">
+    <header class="features__header">
+        <h2 class="features__title">Our Approach</h2>
+    </header>
+
+    <div class="features__grid features__grid--4">
+        <article class="feature-card feature-card--numbered anim" style="--delay: 0">
+            <span class="feature-card__number">01</span>
+            <h3 class="feature-card__title">Research</h3>
+            <p class="feature-card__description">
+                Deep audience insights and market analysis
+            </p>
+        </article>
+
+        <article class="feature-card feature-card--numbered anim" style="--delay: 1">
+            <span class="feature-card__number">02</span>
+            <h3 class="feature-card__title">Strategy</h3>
+            <p class="feature-card__description">
+                Clear goals and measurable objectives
+            </p>
+        </article>
+
+        <article class="feature-card feature-card--numbered anim" style="--delay: 2">
+            <span class="feature-card__number">03</span>
+            <h3 class="feature-card__title">Execute</h3>
+            <p class="feature-card__description">
+                Precise implementation with attention to detail
+            </p>
+        </article>
+
+        <article class="feature-card feature-card--numbered anim" style="--delay: 3">
+            <span class="feature-card__number">04</span>
+            <h3 class="feature-card__title">Measure</h3>
+            <p class="feature-card__description">
+                Data-driven optimization and reporting
+            </p>
+        </article>
+    </div>
+</section>
+
+<!-- VARIANT 3: Large Cards with Images -->
+<section class="features features--visual" data-section="2">
+    <header class="features__header features__header--left">
+        <span class="features__tag">Key Moments</span>
+        <h2 class="features__title">Campaign Highlights</h2>
+    </header>
+
+    <div class="features__grid features__grid--2">
+        <article class="feature-card feature-card--visual anim" style="--delay: 0">
+            <div class="feature-card__image">
+                <img src="assets/images/feature-1.jpg" alt="">
+            </div>
+            <div class="feature-card__body">
+                <h3 class="feature-card__title">Launch Event</h3>
+                <p class="feature-card__description">
+                    Description of this highlight and its impact on the campaign.
+                </p>
+                <span class="feature-card__meta">Q1 2026</span>
+            </div>
+        </article>
+
+        <article class="feature-card feature-card--visual anim" style="--delay: 1">
+            <div class="feature-card__image">
+                <img src="assets/images/feature-2.jpg" alt="">
+            </div>
+            <div class="feature-card__body">
+                <h3 class="feature-card__title">Social Moment</h3>
+                <p class="feature-card__description">
+                    Description of this highlight and its impact on the campaign.
+                </p>
+                <span class="feature-card__meta">2.4M Impressions</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   Feature Cards Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.features {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4rem;
+}
+
+/* Header */
+.features__header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.features__header--left {
+    text-align: left;
+    margin: 0;
+}
+
+.features__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-2);
+    margin-bottom: 1rem;
+}
+
+.features__title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.features__subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Grid Layouts */
+.features__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.features__grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.features__grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.features__grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Base Card */
+.feature-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.feature-card__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #000;
+}
+
+.feature-card__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.feature-card__description {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Numbered Variant */
+.feature-card--numbered {
+    padding-top: 3rem;
+    position: relative;
+}
+
+.feature-card__number {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Accent rotation for numbered cards */
+.features--numbered .feature-card:nth-child(4n+1) {
+    border-top: 3px solid var(--accent-1);
+}
+.features--numbered .feature-card:nth-child(4n+2) {
+    border-top: 3px solid var(--accent-2);
+}
+.features--numbered .feature-card:nth-child(4n+3) {
+    border-top: 3px solid var(--accent-3);
+}
+.features--numbered .feature-card:nth-child(4n+4) {
+    border-top: 3px solid var(--accent-4);
+}
+
+/* Visual Variant */
+.feature-card--visual {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card__image {
+    height: 240px;
+    overflow: hidden;
+}
+
+.feature-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.feature-card--visual:hover .feature-card__image img {
+    transform: scale(1.05);
+}
+
+.feature-card__body {
+    padding: 1.5rem 2rem 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card__meta {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--accent-2);
+    font-weight: 500;
+}
+
+/* Animation */
+.feature-card.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--delay) * 100ms);
+}
+
+.feature-card.anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover animation - card lift with shadow */
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .features__grid--4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .features__grid--2,
+    .features__grid--3,
+    .features__grid--4 {
+        grid-template-columns: 1fr;
+    }
+
+    .features__header {
+        text-align: left;
+    }
+}
+</style>

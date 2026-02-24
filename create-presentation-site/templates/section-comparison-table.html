@@ -1,0 +1,462 @@
+<!--
+  COMPARISON TABLE SECTION TEMPLATE
+  ─────────────────────────────────────────────────────────────────────────────
+
+  Usage: Compare options, features, plans, or before/after states
+  Features: Highlight columns, checkmarks, accent coloring, hover states
+
+  Copy the section element and adapt content. CSS variables come from base styles.
+-->
+
+<!-- VARIANT 1: Feature Comparison -->
+<section class="comparison" data-section="4">
+    <header class="comparison__header">
+        <span class="comparison__tag">Options</span>
+        <h2 class="comparison__title">Compare Approaches</h2>
+        <p class="comparison__subtitle">Evaluate which direction best fits your goals</p>
+    </header>
+
+    <div class="comparison__table-wrap anim">
+        <table class="comparison__table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Option A</th>
+                    <th class="comparison__highlight">Option B</th>
+                    <th>Option C</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Reach</td>
+                    <td>1M</td>
+                    <td class="comparison__highlight">5M+</td>
+                    <td>2.5M</td>
+                </tr>
+                <tr>
+                    <td>Budget</td>
+                    <td>$50K</td>
+                    <td class="comparison__highlight">$120K</td>
+                    <td>$75K</td>
+                </tr>
+                <tr>
+                    <td>Timeline</td>
+                    <td>4 weeks</td>
+                    <td class="comparison__highlight">6 weeks</td>
+                    <td>8 weeks</td>
+                </tr>
+                <tr>
+                    <td>Social Integration</td>
+                    <td class="comparison__check">✓</td>
+                    <td class="comparison__highlight comparison__check">✓</td>
+                    <td class="comparison__check">✓</td>
+                </tr>
+                <tr>
+                    <td>Influencer Partners</td>
+                    <td class="comparison__x">—</td>
+                    <td class="comparison__highlight comparison__check">✓</td>
+                    <td class="comparison__check">✓</td>
+                </tr>
+                <tr>
+                    <td>Real-time Analytics</td>
+                    <td class="comparison__x">—</td>
+                    <td class="comparison__highlight comparison__check">✓</td>
+                    <td class="comparison__x">—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="comparison__recommendation anim" style="--delay: 1">
+        <span class="comparison__rec-label">Recommended</span>
+        <p class="comparison__rec-text">
+            <strong>Option B</strong> — Best balance of reach, features, and timeline for campaign goals.
+        </p>
+    </div>
+</section>
+
+<!-- VARIANT 2: Before/After Comparison -->
+<section class="comparison comparison--before-after" data-section="4">
+    <header class="comparison__header">
+        <h2 class="comparison__title">The Shift</h2>
+    </header>
+
+    <div class="comparison__columns">
+        <div class="comparison__column comparison__column--before anim">
+            <span class="comparison__column-label">Before</span>
+            <ul class="comparison__list">
+                <li>Manual campaign tracking</li>
+                <li>Siloed creative assets</li>
+                <li>Weekly performance reports</li>
+                <li>Limited audience insights</li>
+            </ul>
+        </div>
+
+        <div class="comparison__divider">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </div>
+
+        <div class="comparison__column comparison__column--after anim" style="--delay: 1">
+            <span class="comparison__column-label">After</span>
+            <ul class="comparison__list comparison__list--positive">
+                <li>Real-time dashboard</li>
+                <li>Unified asset library</li>
+                <li>Live performance monitoring</li>
+                <li>Deep audience segmentation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 3: Metric Cards Comparison -->
+<section class="comparison comparison--metrics" data-section="4">
+    <header class="comparison__header">
+        <span class="comparison__tag">Performance</span>
+        <h2 class="comparison__title">Key Metrics</h2>
+    </header>
+
+    <div class="comparison__metrics-grid">
+        <div class="comparison__metric-card anim" style="--delay: 0">
+            <span class="comparison__metric-label">Previous Campaign</span>
+            <span class="comparison__metric-value">1.2M</span>
+            <span class="comparison__metric-name">Impressions</span>
+        </div>
+
+        <div class="comparison__metric-card comparison__metric-card--highlight anim" style="--delay: 1">
+            <span class="comparison__metric-label">This Campaign</span>
+            <span class="comparison__metric-value">4.7M</span>
+            <span class="comparison__metric-name">Impressions</span>
+            <span class="comparison__metric-change comparison__metric-change--up">+291%</span>
+        </div>
+
+        <div class="comparison__metric-card anim" style="--delay: 2">
+            <span class="comparison__metric-label">Previous Campaign</span>
+            <span class="comparison__metric-value">2.3%</span>
+            <span class="comparison__metric-name">Engagement Rate</span>
+        </div>
+
+        <div class="comparison__metric-card comparison__metric-card--highlight anim" style="--delay: 3">
+            <span class="comparison__metric-label">This Campaign</span>
+            <span class="comparison__metric-value">8.1%</span>
+            <span class="comparison__metric-name">Engagement Rate</span>
+            <span class="comparison__metric-change comparison__metric-change--up">+252%</span>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   Comparison Table Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.comparison {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+}
+
+/* Header */
+.comparison__header {
+    text-align: center;
+}
+
+.comparison__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-4);
+    margin-bottom: 1rem;
+}
+
+.comparison__title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.comparison__subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Table */
+.comparison__table-wrap {
+    overflow-x: auto;
+}
+
+.comparison__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.comparison__table th,
+.comparison__table td {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.comparison__table th {
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.comparison__table th:first-child {
+    color: var(--text);
+}
+
+.comparison__table tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+/* Highlight Column */
+.comparison__highlight {
+    background: rgba(255,255,255,0.05);
+    position: relative;
+}
+
+.comparison__table thead .comparison__highlight {
+    color: var(--accent-2);
+}
+
+/* Checkmarks and X */
+.comparison__check {
+    color: var(--spotify-green);
+    font-weight: 700;
+}
+
+.comparison__x {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* Recommendation Box */
+.comparison__recommendation {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-left: 4px solid var(--spotify-green);
+}
+
+.comparison__rec-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--spotify-green);
+    color: #000;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+}
+
+.comparison__rec-text {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.comparison__rec-text strong {
+    color: var(--text);
+}
+
+/* Before/After Variant */
+.comparison--before-after .comparison__columns {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.comparison__column {
+    flex: 1;
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.comparison__column--before {
+    opacity: 0.7;
+}
+
+.comparison__column--after {
+    border: 2px solid var(--accent-2);
+}
+
+.comparison__column-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+.comparison__column--after .comparison__column-label {
+    color: var(--accent-2);
+}
+
+.comparison__list {
+    list-style: none;
+}
+
+.comparison__list li {
+    padding: 0.75rem 0;
+    padding-left: 2rem;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.comparison__list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+}
+
+.comparison__list--positive li::before {
+    content: '✓';
+    color: var(--spotify-green);
+}
+
+.comparison__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--accent-2);
+    color: #000;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Metrics Grid Variant */
+.comparison__metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.comparison__metric-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.comparison__metric-card:hover {
+    transform: translateY(-4px);
+}
+
+.comparison__metric-card--highlight {
+    background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(30,215,96,0.1) 100%);
+    border: 1px solid var(--spotify-green);
+}
+
+.comparison__metric-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.comparison__metric-value {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.comparison__metric-card--highlight .comparison__metric-value {
+    color: var(--spotify-green);
+}
+
+.comparison__metric-name {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.comparison__metric-change {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+}
+
+.comparison__metric-change--up {
+    background: rgba(30,215,96,0.2);
+    color: var(--spotify-green);
+}
+
+.comparison__metric-change--down {
+    background: rgba(255,100,100,0.2);
+    color: #ff6464;
+}
+
+/* Animations */
+.comparison__table-wrap.anim,
+.comparison__recommendation.anim,
+.comparison__column.anim,
+.comparison__metric-card.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--delay, 0) * 150ms);
+}
+
+.comparison__table-wrap.anim.visible,
+.comparison__recommendation.anim.visible,
+.comparison__column.anim.visible,
+.comparison__metric-card.anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .comparison--before-after .comparison__columns {
+        flex-direction: column;
+    }
+
+    .comparison__divider {
+        transform: rotate(90deg);
+    }
+
+    .comparison__metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison__table {
+        font-size: 0.9rem;
+    }
+
+    .comparison__table th,
+    .comparison__table td {
+        padding: 1rem;
+    }
+}
+</style>

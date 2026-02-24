@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><!-- TITLE --></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Extract these using: python extract_colors.py image.jpg --count 5 --format hex */
+            --bg: #0a0a0a;
+            --bg-gradient: #0c1210;
+            --accent: #62A4C2;      /* Most vibrant color from palette */
+            --palette-1: #070B0F;   /* Darkest */
+            --palette-2: #3A433F;
+            --palette-3: #62A4C2;   /* Accent (repeated) */
+            --palette-4: #8B8E7E;
+            --palette-5: #B7CDD4;   /* Lightest */
+        }
+
+        body {
+            background: #050505;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .frame {
+            width: 100%;
+            max-width: 1600px;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-gradient) 100%);
+            border-radius: 4px;
+            overflow: hidden;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .header h1 span {
+            color: var(--accent);
+        }
+
+        .header .subtitle {
+            font-size: 11px;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .moodboard {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .item {
+            border-radius: 4px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* === GRID POSITIONS === */
+        /* Adjust these based on your image crops and layout needs */
+
+        /* Hero: Large anchor image on left */
+        .item-hero {
+            grid-column: 1 / 5;
+            grid-row: 1 / 5;
+        }
+
+        /* Image 2: Wide strip or square */
+        .item-2 {
+            grid-column: 5 / 9;
+            grid-row: 1 / 2;
+        }
+
+        /* Image 3 */
+        .item-3 {
+            grid-column: 5 / 7;
+            grid-row: 2 / 4;
+        }
+
+        /* Image 4 */
+        .item-4 {
+            grid-column: 7 / 9;
+            grid-row: 2 / 4;
+        }
+
+        /* Image 5 */
+        .item-5 {
+            grid-column: 9 / 11;
+            grid-row: 2 / 4;
+        }
+
+        /* Image 6: Bottom strip */
+        .item-6 {
+            grid-column: 5 / 8;
+            grid-row: 4 / 5;
+        }
+
+        /* Image 7 */
+        .item-7 {
+            grid-column: 8 / 11;
+            grid-row: 4 / 5;
+        }
+
+        /* === PALETTE === */
+        .palette {
+            grid-column: 9 / 10;
+            grid-row: 1 / 2;
+            display: flex;
+            flex-direction: row;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        /* Alternative: Vertical palette */
+        .palette.vertical {
+            grid-column: 11 / 12;
+            grid-row: 1 / 4;
+            flex-direction: column;
+        }
+
+        .swatch {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            padding: 3px 5px;
+        }
+
+        .swatch span {
+            font-size: 7px;
+            font-family: 'SF Mono', Monaco, monospace;
+            opacity: 0.7;
+        }
+
+        .sw-1 { background: var(--palette-1); }
+        .sw-1 span { color: #444; }
+        .sw-2 { background: var(--palette-2); }
+        .sw-2 span { color: #999; }
+        .sw-3 { background: var(--palette-3); }
+        .sw-3 span { color: #000; }
+        .sw-4 { background: var(--palette-4); }
+        .sw-4 span { color: #fff; }
+        .sw-5 { background: var(--palette-5); }
+        .sw-5 span { color: #333; }
+
+        /* === NOTE CARD === */
+        .note {
+            grid-column: 11 / 13;
+            grid-row: 4 / 5;
+            background: rgba(255,255,255,0.02);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .note h3 {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .note p {
+            font-size: 11px;
+            line-height: 1.4;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* === TAGS === */
+        .tags-area {
+            grid-column: 10 / 11;
+            grid-row: 1 / 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+            gap: 4px;
+            padding: 4px;
+        }
+
+        /* Alternative: Vertical tags */
+        .tags-area.vertical {
+            grid-column: 12 / 13;
+            grid-row: 1 / 4;
+            flex-direction: column;
+            flex-wrap: nowrap;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.4);
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .tag.accent {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Vertical tag text */
+        .tags-area.vertical .tag {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="frame">
+        <header class="header">
+            <h1>Title: <span>Highlight</span></h1>
+            <span class="subtitle">Project Name</span>
+        </header>
+
+        <div class="moodboard">
+            <!-- Hero image -->
+            <div class="item item-hero">
+                <img src="assets/hero.jpg" alt="Hero image">
+            </div>
+
+            <!-- Supporting images - adjust grid positions as needed -->
+            <div class="item item-2">
+                <img src="assets/image-2.jpg" alt="">
+            </div>
+
+            <div class="item item-3">
+                <img src="assets/image-3.jpg" alt="">
+            </div>
+
+            <div class="item item-4">
+                <img src="assets/image-4.jpg" alt="">
+            </div>
+
+            <div class="item item-5">
+                <img src="assets/image-5.jpg" alt="">
+            </div>
+
+            <div class="item item-6">
+                <img src="assets/image-6.jpg" alt="">
+            </div>
+
+            <div class="item item-7">
+                <img src="assets/image-7.jpg" alt="">
+            </div>
+
+            <!-- Color palette - use class="palette vertical" for vertical layout -->
+            <div class="palette vertical">
+                <div class="swatch sw-1"><span>#070B0F</span></div>
+                <div class="swatch sw-2"><span>#3A433F</span></div>
+                <div class="swatch sw-3"><span>#62A4C2</span></div>
+                <div class="swatch sw-4"><span>#8B8E7E</span></div>
+                <div class="swatch sw-5"><span>#B7CDD4</span></div>
+            </div>
+
+            <!-- Tags - use class="tags-area vertical" for vertical layout -->
+            <div class="tags-area vertical">
+                <span class="tag accent">Primary</span>
+                <span class="tag">Theme 1</span>
+                <span class="tag">Theme 2</span>
+                <span class="tag">Theme 3</span>
+            </div>
+
+            <!-- Note card -->
+            <div class="note">
+                <h3>Visual Direction</h3>
+                <p>Brief description of the creative direction and mood.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

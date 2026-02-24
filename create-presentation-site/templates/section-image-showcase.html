@@ -1,0 +1,438 @@
+<!--
+  IMAGE SHOWCASE SECTION TEMPLATE
+  ─────────────────────────────────────────────────────────────────────────────
+
+  Usage: Display campaign visuals, artist imagery, creative assets
+  Features: Floating/overlapping compositions, captions, zoom on hover
+
+  Copy the section element and adapt content. CSS variables come from base styles.
+-->
+
+<!-- VARIANT 1: Asymmetric Float Layout -->
+<section class="showcase" data-section="3">
+    <div class="showcase__layout showcase__layout--float">
+        <div class="showcase__text">
+            <span class="showcase__tag">Visual Direction</span>
+            <h2 class="showcase__title">Campaign Imagery</h2>
+            <p class="showcase__description">
+                A brief description of the visual approach and aesthetic direction.
+            </p>
+        </div>
+
+        <div class="showcase__images">
+            <figure class="showcase__image showcase__image--main anim" style="--delay: 0">
+                <img src="assets/images/showcase-1.jpg" alt="">
+                <figcaption class="showcase__caption">Main visual description</figcaption>
+            </figure>
+
+            <figure class="showcase__image showcase__image--float-1 anim" style="--delay: 1">
+                <img src="assets/images/showcase-2.jpg" alt="">
+            </figure>
+
+            <figure class="showcase__image showcase__image--float-2 anim" style="--delay: 2">
+                <img src="assets/images/showcase-3.jpg" alt="">
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 2: Full-Bleed Gallery -->
+<section class="showcase showcase--gallery" data-section="3">
+    <header class="showcase__header">
+        <h2 class="showcase__title">The Creative</h2>
+    </header>
+
+    <div class="showcase__gallery">
+        <figure class="showcase__gallery-item showcase__gallery-item--wide anim">
+            <img src="assets/images/gallery-1.jpg" alt="">
+            <figcaption>Hero Creative</figcaption>
+        </figure>
+
+        <figure class="showcase__gallery-item anim" style="--delay: 1">
+            <img src="assets/images/gallery-2.jpg" alt="">
+            <figcaption>Social Format</figcaption>
+        </figure>
+
+        <figure class="showcase__gallery-item anim" style="--delay: 2">
+            <img src="assets/images/gallery-3.jpg" alt="">
+            <figcaption>Story Format</figcaption>
+        </figure>
+
+        <figure class="showcase__gallery-item anim" style="--delay: 3">
+            <img src="assets/images/gallery-4.jpg" alt="">
+            <figcaption>Display Ad</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- VARIANT 3: Split Comparison -->
+<section class="showcase showcase--split" data-section="3">
+    <div class="showcase__split-layout">
+        <div class="showcase__split-side">
+            <span class="showcase__split-label">Before</span>
+            <figure class="showcase__split-image anim">
+                <img src="assets/images/before.jpg" alt="">
+            </figure>
+        </div>
+
+        <div class="showcase__split-divider"></div>
+
+        <div class="showcase__split-side">
+            <span class="showcase__split-label">After</span>
+            <figure class="showcase__split-image anim" style="--delay: 1">
+                <img src="assets/images/after.jpg" alt="">
+            </figure>
+        </div>
+    </div>
+
+    <div class="showcase__split-caption">
+        <p>Description of the transformation or comparison being shown.</p>
+    </div>
+</section>
+
+<!-- VARIANT 4: Masonry Grid -->
+<section class="showcase showcase--masonry" data-section="3">
+    <header class="showcase__header showcase__header--left">
+        <span class="showcase__tag">Asset Library</span>
+        <h2 class="showcase__title">Creative Assets</h2>
+    </header>
+
+    <div class="showcase__masonry">
+        <figure class="showcase__masonry-item anim" style="--delay: 0">
+            <img src="assets/images/asset-1.jpg" alt="">
+        </figure>
+        <figure class="showcase__masonry-item showcase__masonry-item--tall anim" style="--delay: 1">
+            <img src="assets/images/asset-2.jpg" alt="">
+        </figure>
+        <figure class="showcase__masonry-item anim" style="--delay: 2">
+            <img src="assets/images/asset-3.jpg" alt="">
+        </figure>
+        <figure class="showcase__masonry-item anim" style="--delay: 3">
+            <img src="assets/images/asset-4.jpg" alt="">
+        </figure>
+        <figure class="showcase__masonry-item showcase__masonry-item--wide anim" style="--delay: 4">
+            <img src="assets/images/asset-5.jpg" alt="">
+        </figure>
+    </div>
+</section>
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   Image Showcase Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.showcase {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Common Header */
+.showcase__header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.showcase__header--left {
+    text-align: left;
+}
+
+.showcase__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-3);
+    margin-bottom: 1rem;
+}
+
+.showcase__title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.showcase__description {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 1rem;
+    max-width: 500px;
+}
+
+/* Float Layout */
+.showcase__layout--float {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.showcase__text {
+    padding-right: 2rem;
+}
+
+.showcase__images {
+    position: relative;
+    min-height: 500px;
+}
+
+.showcase__image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.showcase__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.showcase__image:hover img {
+    transform: scale(1.03);
+}
+
+.showcase__image--main {
+    width: 80%;
+    height: 400px;
+}
+
+.showcase__image--float-1 {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 45%;
+    height: 200px;
+}
+
+.showcase__image--float-2 {
+    position: absolute;
+    bottom: -20px;
+    right: 10%;
+    width: 40%;
+    height: 180px;
+}
+
+.showcase__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Gallery Layout */
+.showcase--gallery {
+    padding: clamp(2rem, 4vw, 4rem);
+}
+
+.showcase__gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.showcase__gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.showcase__gallery-item--wide {
+    grid-column: span 2;
+}
+
+.showcase__gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4/3;
+    transition: transform 0.5s ease;
+}
+
+.showcase__gallery-item--wide img {
+    aspect-ratio: 2/1;
+}
+
+.showcase__gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.showcase__gallery-item figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    font-size: 0.8rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.showcase__gallery-item:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Split Comparison */
+.showcase--split {
+    gap: 2rem;
+}
+
+.showcase__split-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.showcase__split-side {
+    flex: 1;
+}
+
+.showcase__split-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.showcase__split-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.showcase__split-image img {
+    width: 100%;
+    height: auto;
+}
+
+.showcase__split-divider {
+    width: 2px;
+    height: 300px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--accent-3),
+        transparent
+    );
+}
+
+.showcase__split-caption {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-muted);
+}
+
+/* Masonry Grid */
+.showcase__masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 200px;
+    gap: 1rem;
+}
+
+.showcase__masonry-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.showcase__masonry-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.showcase__masonry-item:hover img {
+    transform: scale(1.05);
+}
+
+.showcase__masonry-item--tall {
+    grid-row: span 2;
+}
+
+.showcase__masonry-item--wide {
+    grid-column: span 2;
+}
+
+/* Animations */
+.showcase__image.anim,
+.showcase__gallery-item.anim,
+.showcase__split-image.anim,
+.showcase__masonry-item.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--delay, 0) * 150ms);
+}
+
+.showcase__image.anim.visible,
+.showcase__gallery-item.anim.visible,
+.showcase__split-image.anim.visible,
+.showcase__masonry-item.anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .showcase__layout--float {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .showcase__images {
+        min-height: 400px;
+    }
+
+    .showcase__gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .showcase__gallery-item--wide {
+        grid-column: span 1;
+    }
+
+    .showcase__masonry {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .showcase__split-layout {
+        flex-direction: column;
+    }
+
+    .showcase__split-divider {
+        width: 200px;
+        height: 2px;
+    }
+
+    .showcase__gallery,
+    .showcase__masonry {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase__masonry-item--wide,
+    .showcase__masonry-item--tall {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+</style>

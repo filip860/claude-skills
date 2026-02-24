@@ -1,0 +1,466 @@
+<!--
+  STATS SECTION TEMPLATE
+  ─────────────────────────────────────────────────────────────────────────────
+
+  Usage: Display key metrics, KPIs, or performance data with visual impact
+  Features: Pure CSS charts (no JS libraries), animated counters, accent colors
+
+  Copy the section element and adapt content. CSS variables come from base styles.
+-->
+
+<!-- VARIANT 1: Big Number Stats -->
+<section class="stats" data-section="5">
+    <header class="stats__header">
+        <span class="stats__tag">Results</span>
+        <h2 class="stats__title">Campaign Performance</h2>
+    </header>
+
+    <div class="stats__grid stats__grid--4">
+        <div class="stats__item anim" style="--delay: 0">
+            <span class="stats__value" style="color: var(--accent-1);">4.7M</span>
+            <span class="stats__label">Total Impressions</span>
+            <span class="stats__context">+234% vs benchmark</span>
+        </div>
+
+        <div class="stats__item anim" style="--delay: 1">
+            <span class="stats__value" style="color: var(--accent-2);">8.1%</span>
+            <span class="stats__label">Engagement Rate</span>
+            <span class="stats__context">Industry avg: 2.3%</span>
+        </div>
+
+        <div class="stats__item anim" style="--delay: 2">
+            <span class="stats__value" style="color: var(--accent-3);">127K</span>
+            <span class="stats__label">New Followers</span>
+            <span class="stats__context">Organic growth</span>
+        </div>
+
+        <div class="stats__item anim" style="--delay: 3">
+            <span class="stats__value" style="color: var(--accent-4);">3.2x</span>
+            <span class="stats__label">ROI</span>
+            <span class="stats__context">Exceeded target</span>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 2: Horizontal Bar Chart -->
+<section class="stats stats--bars" data-section="5">
+    <header class="stats__header stats__header--left">
+        <h2 class="stats__title">Audience Breakdown</h2>
+    </header>
+
+    <div class="stats__bars">
+        <div class="stats__bar-item anim" style="--delay: 0">
+            <div class="stats__bar-header">
+                <span class="stats__bar-label">18-24</span>
+                <span class="stats__bar-value">42%</span>
+            </div>
+            <div class="stats__bar-track">
+                <div class="stats__bar-fill" style="--width: 42%; --color: var(--accent-1);"></div>
+            </div>
+        </div>
+
+        <div class="stats__bar-item anim" style="--delay: 1">
+            <div class="stats__bar-header">
+                <span class="stats__bar-label">25-34</span>
+                <span class="stats__bar-value">31%</span>
+            </div>
+            <div class="stats__bar-track">
+                <div class="stats__bar-fill" style="--width: 31%; --color: var(--accent-2);"></div>
+            </div>
+        </div>
+
+        <div class="stats__bar-item anim" style="--delay: 2">
+            <div class="stats__bar-header">
+                <span class="stats__bar-label">35-44</span>
+                <span class="stats__bar-value">18%</span>
+            </div>
+            <div class="stats__bar-track">
+                <div class="stats__bar-fill" style="--width: 18%; --color: var(--accent-3);"></div>
+            </div>
+        </div>
+
+        <div class="stats__bar-item anim" style="--delay: 3">
+            <div class="stats__bar-header">
+                <span class="stats__bar-label">45+</span>
+                <span class="stats__bar-value">9%</span>
+            </div>
+            <div class="stats__bar-track">
+                <div class="stats__bar-fill" style="--width: 9%; --color: var(--accent-4);"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 3: Donut Charts -->
+<section class="stats stats--donuts" data-section="5">
+    <header class="stats__header">
+        <span class="stats__tag">Engagement</span>
+        <h2 class="stats__title">Platform Distribution</h2>
+    </header>
+
+    <div class="stats__donuts-grid">
+        <div class="stats__donut-item anim" style="--delay: 0">
+            <div class="stats__donut" style="--percentage: 65; --color: var(--accent-1);">
+                <span class="stats__donut-value">65%</span>
+            </div>
+            <span class="stats__donut-label">Instagram</span>
+        </div>
+
+        <div class="stats__donut-item anim" style="--delay: 1">
+            <div class="stats__donut" style="--percentage: 22; --color: var(--accent-2);">
+                <span class="stats__donut-value">22%</span>
+            </div>
+            <span class="stats__donut-label">TikTok</span>
+        </div>
+
+        <div class="stats__donut-item anim" style="--delay: 2">
+            <div class="stats__donut" style="--percentage: 13; --color: var(--accent-3);">
+                <span class="stats__donut-value">13%</span>
+            </div>
+            <span class="stats__donut-label">Twitter/X</span>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 4: Progress Circles with Context -->
+<section class="stats stats--progress" data-section="5">
+    <div class="stats__progress-layout">
+        <div class="stats__progress-text">
+            <span class="stats__tag">Goals</span>
+            <h2 class="stats__title">Target Progress</h2>
+            <p class="stats__description">
+                Tracking against Q1 objectives with strong performance across all key metrics.
+            </p>
+        </div>
+
+        <div class="stats__progress-circles">
+            <div class="stats__progress-item anim" style="--delay: 0">
+                <div class="stats__progress-ring" style="--percentage: 95; --color: var(--spotify-green);">
+                    <span class="stats__progress-value">95%</span>
+                </div>
+                <span class="stats__progress-label">Reach Target</span>
+            </div>
+
+            <div class="stats__progress-item anim" style="--delay: 1">
+                <div class="stats__progress-ring" style="--percentage: 112; --color: var(--accent-1);">
+                    <span class="stats__progress-value">112%</span>
+                </div>
+                <span class="stats__progress-label">Engagement Target</span>
+            </div>
+
+            <div class="stats__progress-item anim" style="--delay: 2">
+                <div class="stats__progress-ring" style="--percentage: 78; --color: var(--accent-3);">
+                    <span class="stats__progress-value">78%</span>
+                </div>
+                <span class="stats__progress-label">Conversion Target</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   Stats Section Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.stats {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4rem;
+}
+
+/* Header */
+.stats__header {
+    text-align: center;
+}
+
+.stats__header--left {
+    text-align: left;
+}
+
+.stats__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-1);
+    margin-bottom: 1rem;
+}
+
+.stats__title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.stats__description {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 1rem;
+    max-width: 500px;
+}
+
+/* Big Number Grid */
+.stats__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.stats__grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stats__grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.stats__item {
+    text-align: center;
+    padding: 2rem;
+}
+
+.stats__value {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.stats__label {
+    font-size: 1rem;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.stats__context {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Horizontal Bar Chart */
+.stats__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 800px;
+}
+
+.stats__bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.stats__bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats__bar-label {
+    font-weight: 500;
+}
+
+.stats__bar-value {
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.stats__bar-track {
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.stats__bar-fill {
+    height: 100%;
+    width: var(--width);
+    background: var(--color);
+    border-radius: 100px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease;
+}
+
+.stats__bar-item.visible .stats__bar-fill {
+    transform: scaleX(1);
+}
+
+/* Donut Charts */
+.stats__donuts-grid {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+}
+
+.stats__donut-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stats__donut {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--color) calc(var(--percentage) * 1%),
+        rgba(255,255,255,0.1) calc(var(--percentage) * 1%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stats__donut::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: var(--bg);
+    border-radius: 50%;
+}
+
+.stats__donut-value {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.stats__donut-label {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* Progress Rings */
+.stats__progress-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.stats__progress-text {
+    padding-right: 2rem;
+}
+
+.stats__progress-circles {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+}
+
+.stats__progress-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stats__progress-ring {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--color) calc(min(var(--percentage), 100) * 1%),
+        rgba(255,255,255,0.1) calc(min(var(--percentage), 100) * 1%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stats__progress-ring::before {
+    content: '';
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: var(--bg);
+    border-radius: 50%;
+}
+
+.stats__progress-value {
+    position: relative;
+    z-index: 1;
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+.stats__progress-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Animations */
+.stats__item.anim,
+.stats__bar-item.anim,
+.stats__donut-item.anim,
+.stats__progress-item.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--delay, 0) * 150ms);
+}
+
+.stats__item.anim.visible,
+.stats__bar-item.anim.visible,
+.stats__donut-item.anim.visible,
+.stats__progress-item.anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .stats__grid--4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats__progress-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .stats__progress-text {
+        text-align: center;
+        padding-right: 0;
+    }
+
+    .stats__description {
+        margin: 1rem auto 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats__grid--4,
+    .stats__grid--3 {
+        grid-template-columns: 1fr;
+    }
+
+    .stats__donuts-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .stats__progress-circles {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>

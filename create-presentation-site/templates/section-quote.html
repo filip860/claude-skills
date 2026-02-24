@@ -1,0 +1,402 @@
+<!--
+  QUOTE SECTION TEMPLATE
+  ─────────────────────────────────────────────────────────────────────────────
+
+  Usage: Highlight key quotes, testimonials, or statement callouts
+  Features: Large typography, attribution styling, optional imagery
+
+  Copy the section element and adapt content. CSS variables come from base styles.
+-->
+
+<!-- VARIANT 1: Full-Screen Centered Quote -->
+<section class="quote" data-section="6">
+    <div class="quote__container quote__container--center">
+        <blockquote class="quote__text anim">
+            "This campaign redefined how we think about audience engagement."
+        </blockquote>
+        <cite class="quote__attribution anim" style="--delay: 1">
+            <span class="quote__author">Sarah Chen</span>
+            <span class="quote__role">VP of Marketing, Partner Brand</span>
+        </cite>
+    </div>
+</section>
+
+<!-- VARIANT 2: Quote with Image -->
+<section class="quote quote--with-image" data-section="6">
+    <div class="quote__layout">
+        <div class="quote__image-wrap anim">
+            <img src="assets/images/quote-person.jpg" alt="" class="quote__image">
+        </div>
+
+        <div class="quote__content">
+            <blockquote class="quote__text quote__text--medium anim" style="--delay: 1">
+                "The creative exceeded every benchmark we set. This is the new standard for what collaboration should look like."
+            </blockquote>
+            <cite class="quote__attribution anim" style="--delay: 2">
+                <span class="quote__author">Marcus Johnson</span>
+                <span class="quote__role">Creative Director</span>
+            </cite>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 3: Pull Quote / Statement -->
+<section class="quote quote--statement" data-section="6">
+    <div class="quote__container">
+        <span class="quote__tag anim">Key Insight</span>
+        <p class="quote__statement anim" style="--delay: 1">
+            The future of music marketing isn't about reach—
+            <span class="quote__highlight">it's about resonance.</span>
+        </p>
+    </div>
+</section>
+
+<!-- VARIANT 4: Multiple Testimonials -->
+<section class="quote quote--testimonials" data-section="6">
+    <header class="quote__header">
+        <span class="quote__tag">Testimonials</span>
+        <h2 class="quote__title">What Partners Say</h2>
+    </header>
+
+    <div class="quote__testimonials-grid">
+        <div class="quote__testimonial anim" style="--delay: 0">
+            <blockquote class="quote__testimonial-text">
+                "Exceptional execution from start to finish."
+            </blockquote>
+            <cite class="quote__testimonial-author">
+                <span class="quote__author">Alex Rivera</span>
+                <span class="quote__role">Brand Manager</span>
+            </cite>
+        </div>
+
+        <div class="quote__testimonial anim" style="--delay: 1">
+            <blockquote class="quote__testimonial-text">
+                "The results spoke for themselves."
+            </blockquote>
+            <cite class="quote__testimonial-author">
+                <span class="quote__author">Jordan Lee</span>
+                <span class="quote__role">Campaign Lead</span>
+            </cite>
+        </div>
+
+        <div class="quote__testimonial anim" style="--delay: 2">
+            <blockquote class="quote__testimonial-text">
+                "This set a new benchmark for the team."
+            </blockquote>
+            <cite class="quote__testimonial-author">
+                <span class="quote__author">Taylor Kim</span>
+                <span class="quote__role">Strategy Director</span>
+            </cite>
+        </div>
+    </div>
+</section>
+
+<!-- VARIANT 5: Video Quote Background -->
+<section class="quote quote--video-bg" data-section="6">
+    <video class="quote__bg-video" autoplay muted loop playsinline>
+        <source src="assets/video/quote-bg.mp4" type="video/mp4">
+    </video>
+    <div class="quote__overlay"></div>
+
+    <div class="quote__container quote__container--center">
+        <blockquote class="quote__text anim">
+            "Music connects people like nothing else."
+        </blockquote>
+        <cite class="quote__attribution anim" style="--delay: 1">
+            <span class="quote__author">Artist Name</span>
+        </cite>
+    </div>
+</section>
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   Quote Section Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.quote {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container */
+.quote__container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.quote__container--center {
+    text-align: center;
+}
+
+/* Quote Text */
+.quote__text {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--accent-2);
+    margin-bottom: 2rem;
+}
+
+.quote__text--medium {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.quote__text::before {
+    content: '"';
+    display: block;
+    font-size: 5rem;
+    line-height: 0.5;
+    color: var(--accent-2);
+    opacity: 0.3;
+    margin-bottom: 1rem;
+}
+
+.quote__container--center .quote__text::before {
+    display: inline;
+    margin-bottom: 0;
+}
+
+/* Attribution */
+.quote__attribution {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-style: normal;
+}
+
+.quote__container--center .quote__attribution {
+    align-items: center;
+}
+
+.quote__author {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.quote__role {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* With Image Variant */
+.quote--with-image .quote__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.quote__image-wrap {
+    position: relative;
+}
+
+.quote__image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.quote--with-image:hover .quote__image {
+    filter: grayscale(0%);
+}
+
+.quote__image-wrap::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: 20px;
+    bottom: 20px;
+    border: 2px solid var(--accent-2);
+    border-radius: var(--radius-lg);
+    z-index: -1;
+}
+
+/* Statement Variant */
+.quote--statement .quote__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-3);
+    margin-bottom: 2rem;
+}
+
+.quote__statement {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.quote__highlight {
+    color: var(--accent-1);
+    display: block;
+}
+
+/* Testimonials Grid */
+.quote--testimonials {
+    gap: 4rem;
+}
+
+.quote__header {
+    text-align: center;
+}
+
+.quote__header .quote__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-2);
+    margin-bottom: 1rem;
+}
+
+.quote__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+}
+
+.quote__testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.quote__testimonial {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.quote__testimonial:hover {
+    transform: translateY(-8px);
+}
+
+/* Accent rotation for testimonials */
+.quote__testimonial:nth-child(3n+1) {
+    border-top: 3px solid var(--accent-1);
+}
+.quote__testimonial:nth-child(3n+2) {
+    border-top: 3px solid var(--accent-2);
+}
+.quote__testimonial:nth-child(3n+3) {
+    border-top: 3px solid var(--accent-3);
+}
+
+.quote__testimonial-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.quote__testimonial-text::before {
+    content: '"';
+    color: var(--accent-2);
+    opacity: 0.5;
+}
+
+.quote__testimonial-author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-style: normal;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Video Background Variant */
+.quote--video-bg {
+    background: #000;
+}
+
+.quote__bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.quote__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18,18,18,0.7);
+    z-index: 1;
+}
+
+.quote--video-bg .quote__container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Animations */
+.quote__text.anim,
+.quote__attribution.anim,
+.quote__tag.anim,
+.quote__statement.anim,
+.quote__image-wrap.anim,
+.quote__testimonial.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition-delay: calc(var(--delay, 0) * 200ms);
+}
+
+.quote__text.anim.visible,
+.quote__attribution.anim.visible,
+.quote__tag.anim.visible,
+.quote__statement.anim.visible,
+.quote__image-wrap.anim.visible,
+.quote__testimonial.anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .quote--with-image .quote__layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .quote__image-wrap {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .quote__testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .quote__text::before {
+        font-size: 3rem;
+    }
+}
+</style>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation Style Preview</title>
+    <style>
+        /* ─────────────────────────────────────────────────────────────────────
+           Spotify Mix Font Faces
+           ───────────────────────────────────────────────────────────────────── */
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Extrabold.otf') format('opentype');
+            font-weight: 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Base Styles
+           ───────────────────────────────────────────────────────────────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Spotify Mix', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: #121212;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Layout
+           ───────────────────────────────────────────────────────────────────── */
+        .container {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            height: 100vh;
+            padding: 2rem;
+            gap: 1.5rem;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Header
+           ───────────────────────────────────────────────────────────────────── */
+        header {
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Style Selector Tabs
+           ───────────────────────────────────────────────────────────────────── */
+        .style-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .style-tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .style-tab:hover {
+            background: rgba(255,255,255,0.15);
+            transform: scale(1.02);
+        }
+
+        .style-tab.active {
+            background: #1ED760;
+            color: #000;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Preview Frame
+           ───────────────────────────────────────────────────────────────────── */
+        .preview-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .preview-frame {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Footer / Select Button
+           ───────────────────────────────────────────────────────────────────── */
+        footer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .select-btn {
+            padding: 1rem 3rem;
+            border: none;
+            background: #1ED760;
+            color: #000;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .select-btn:hover {
+            transform: scale(1.05);
+            background: #1fdf64;
+        }
+
+        .style-name {
+            display: inline;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────
+           Info Panel
+           ───────────────────────────────────────────────────────────────────── */
+        .info-panel {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .preview-container:hover .info-panel {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .info-item h3 {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Choose Your Presentation Style</h1>
+            <p>Preview each style, then select the one that fits your project</p>
+
+            <div class="style-tabs">
+                <button class="style-tab active" data-style="premium">Spotify Premium</button>
+                <button class="style-tab" data-style="light">Spotify Light</button>
+                <button class="style-tab" data-style="custom">Custom</button>
+            </div>
+        </header>
+
+        <div class="preview-container">
+            <iframe class="preview-frame" id="preview" srcdoc=""></iframe>
+
+            <div class="info-panel" id="info-panel">
+                <div class="info-item">
+                    <h3>Typography</h3>
+                    <p id="info-typography">Spotify Mix (all weights)</p>
+                </div>
+                <div class="info-item">
+                    <h3>Accent Colors</h3>
+                    <div class="color-swatches" id="info-colors"></div>
+                </div>
+                <div class="info-item">
+                    <h3>Best For</h3>
+                    <p id="info-usage">Campaign pitches, creative briefs</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <button class="select-btn" id="select-btn">
+                Select <span class="style-name" id="selected-style-name">Spotify Premium</span>
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // ─────────────────────────────────────────────────────────────────────
+        // Style Definitions
+        // ─────────────────────────────────────────────────────────────────────
+        const styles = {
+            premium: {
+                name: 'Spotify Premium',
+                typography: 'Spotify Mix (all weights)',
+                usage: 'Campaign pitches, creative briefs, internal presentations',
+                colors: [
+                    { name: 'Pink', value: '#ffd2d7' },
+                    { name: 'Purple', value: '#c4b1d4' },
+                    { name: 'Yellow', value: '#ffc862' },
+                    { name: 'Blue', value: '#a5bbd1' }
+                ],
+                css: `
+                    :root {
+                        --bg: #121212;
+                        --bg-surface: #1a1a1a;
+                        --text: #ffffff;
+                        --text-muted: rgba(255,255,255,0.7);
+                        --spotify-green: #1ED760;
+                        --accent-1: #ffd2d7;
+                        --accent-2: #c4b1d4;
+                        --accent-3: #ffc862;
+                        --accent-4: #a5bbd1;
+                        --radius-sm: 10px;
+                        --radius-lg: 20px;
+                    }
+                    body { background: var(--bg); color: var(--text); }
+                    .hero-title { color: var(--accent-1); }
+                `
+            },
+            light: {
+                name: 'Spotify Light',
+                typography: 'Spotify Mix (all weights)',
+                usage: 'External presentations, partner decks, formal contexts',
+                colors: [
+                    { name: 'Black', value: '#121212' },
+                    { name: 'Green', value: '#1ED760' },
+                    { name: 'Gray', value: '#535353' },
+                    { name: 'Warm', value: '#f5f0e8' }
+                ],
+                css: `
+                    :root {
+                        --bg: #ffffff;
+                        --bg-surface: #f5f5f5;
+                        --text: #121212;
+                        --text-muted: rgba(18,18,18,0.7);
+                        --spotify-green: #1ED760;
+                        --accent-1: #121212;
+                        --accent-2: #1ED760;
+                        --accent-3: #535353;
+                        --accent-4: #b3b3b3;
+                        --radius-sm: 10px;
+                        --radius-lg: 20px;
+                    }
+                    body { background: var(--bg); color: var(--text); }
+                    .hero-title { color: var(--accent-1); }
+                `
+            },
+            custom: {
+                name: 'Custom',
+                typography: 'Your choice (we\'ll discuss)',
+                usage: 'Unique projects, artist-specific, experimental',
+                colors: [
+                    { name: 'You', value: '#888888' },
+                    { name: 'Choose', value: '#666666' },
+                    { name: 'The', value: '#444444' },
+                    { name: 'Palette', value: '#222222' }
+                ],
+                css: `
+                    :root {
+                        --bg: #1a1a2e;
+                        --bg-surface: #25254a;
+                        --text: #eaeaea;
+                        --text-muted: rgba(234,234,234,0.7);
+                        --accent-1: #e94560;
+                        --accent-2: #0f3460;
+                        --accent-3: #16213e;
+                        --accent-4: #533483;
+                        --radius-sm: 10px;
+                        --radius-lg: 20px;
+                    }
+                    body { background: var(--bg); color: var(--text); }
+                    .hero-title { color: var(--accent-1); }
+                `
+            }
+        };
+
+        // ─────────────────────────────────────────────────────────────────────
+        // Preview Content Template
+        // ─────────────────────────────────────────────────────────────────────
+        function generatePreview(styleKey) {
+            const style = styles[styleKey];
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Regular.otf') format('opentype');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Bold.otf') format('opentype');
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'Spotify Mix';
+            src: url('../fonts/SpotifyMix-Extrabold.otf') format('opentype');
+            font-weight: 800;
+        }
+
+        ${style.css}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Spotify Mix', -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 4rem 6rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--spotify-green);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            width: fit-content;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+        }
+
+        /* Visual Side */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .visual-card {
+            width: 280px;
+            height: 320px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        }
+
+        .card-content {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Floating Cards */
+        .float-card {
+            position: absolute;
+            width: 120px;
+            padding: 1rem;
+            background: var(--bg-surface);
+            border-radius: var(--radius-sm);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .float-card.top {
+            top: -20px;
+            right: 20px;
+            background: var(--accent-3);
+            color: #000;
+        }
+
+        .float-card.bottom {
+            bottom: 20px;
+            left: -30px;
+            background: var(--accent-4);
+            color: #000;
+        }
+
+        .float-stat {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .float-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        /* Color Accent Bar */
+        .accent-bar {
+            height: 4px;
+            display: flex;
+        }
+
+        .accent-bar span {
+            flex: 1;
+        }
+
+        .accent-bar span:nth-child(1) { background: var(--accent-1); }
+        .accent-bar span:nth-child(2) { background: var(--accent-2); }
+        .accent-bar span:nth-child(3) { background: var(--accent-3); }
+        .accent-bar span:nth-child(4) { background: var(--accent-4); }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Creative Brief</span>
+            <h1 class="hero-title">Your Story,<br>Beautifully Told</h1>
+            <p class="hero-subtitle">
+                Build presentations that capture attention and
+                communicate with clarity and style.
+            </p>
+            <a href="#" class="hero-cta">
+                Get Started
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <span class="card-title">Campaign Preview</span>
+                    <span class="card-meta">Q1 2026 Launch</span>
+                </div>
+            </div>
+
+            <div class="float-card top">
+                <div class="float-stat">47%</div>
+                <div class="float-label">Engagement</div>
+            </div>
+
+            <div class="float-card bottom">
+                <div class="float-stat">2.3M</div>
+                <div class="float-label">Impressions</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="accent-bar">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</body>
+</html>`;
+        }
+
+        // ─────────────────────────────────────────────────────────────────────
+        // UI Updates
+        // ─────────────────────────────────────────────────────────────────────
+        let currentStyle = 'premium';
+
+        function updatePreview(styleKey) {
+            currentStyle = styleKey;
+            const style = styles[styleKey];
+
+            // Update iframe
+            document.getElementById('preview').srcdoc = generatePreview(styleKey);
+
+            // Update info panel
+            document.getElementById('info-typography').textContent = style.typography;
+            document.getElementById('info-usage').textContent = style.usage;
+
+            // Update color swatches
+            const colorContainer = document.getElementById('info-colors');
+            colorContainer.innerHTML = style.colors.map(c =>
+                `<div class="swatch" style="background: ${c.value}" title="${c.name}"></div>`
+            ).join('');
+
+            // Update button text
+            document.getElementById('selected-style-name').textContent = style.name;
+
+            // Update active tab
+            document.querySelectorAll('.style-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.style === styleKey);
+            });
+        }
+
+        // ─────────────────────────────────────────────────────────────────────
+        // Event Listeners
+        // ─────────────────────────────────────────────────────────────────────
+        document.querySelectorAll('.style-tab').forEach(tab => {
+            tab.addEventListener('click', () => updatePreview(tab.dataset.style));
+        });
+
+        document.getElementById('select-btn').addEventListener('click', () => {
+            const style = styles[currentStyle];
+
+            // For production, this would communicate the selection back to Claude Code
+            // For now, we show a confirmation
+            const message = `
+Selected: ${style.name}
+
+Copy this to Claude Code:
+"I want to use the ${style.name} style"
+
+Close this window and paste that message to continue.
+            `.trim();
+
+            alert(message);
+        });
+
+        // ─────────────────────────────────────────────────────────────────────
+        // Initialize
+        // ─────────────────────────────────────────────────────────────────────
+        updatePreview('premium');
+    </script>
+</body>
+</html>
